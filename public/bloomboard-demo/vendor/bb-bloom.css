@@ -5034,3 +5034,10 @@ html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) :is(#task-modal, #c
 html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) :is(#task-modal, #cw-side) .tm-cm-rcancel:hover { background:var(--bl-hover) !important; color:var(--bl-fg) !important; }
 html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) :is(#task-modal .tm-cm, #cw-side .cw-cm).tm-cm-target { border-radius:8px; background:var(--bl-accent-soft); box-shadow:inset 3px 0 0 var(--bl-accent); }
 html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) :is(#task-modal .tm-cm, #cw-side .cw-cm).tm-cm-target { padding-top:5px; padding-bottom:5px; margin-top:-5px; margin-bottom:-5px; }
+
+/* Reacting with any emoji (2026-11-29): the + after the quick reactions, and the library in emoji-only mode */
+#bb-pick.bbp-react .bbp-tabs { display:none; }
+.bb-rx-more { display:inline-flex; align-items:center; justify-content:center; color:var(--bl-fg2, #9aa3b2); }
+.bb-rx-more svg { width:18px; height:18px; }
+.bb-rx-more:hover { color:var(--bl-fg, #fff); }
+.sc-rxpick .bb-rx-more, .tm-cm-pick .bb-rx-more { min-width:30px; }
