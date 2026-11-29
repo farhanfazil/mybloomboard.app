@@ -5041,3 +5041,27 @@ html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) :is(#task-modal .tm
 .bb-rx-more svg { width:18px; height:18px; }
 .bb-rx-more:hover { color:var(--bl-fg, #fff); }
 .sc-rxpick .bb-rx-more, .tm-cm-pick .bb-rx-more { min-width:30px; }
+
+/* Emoji library, Teams-like (2026-11-29): search with a magnifier and an accent line, one section at a time,
+   flat line icons for the sections. Reacting (.bbp-react): 6 big emoji a row, grows from the quick row. */
+#bb-pick .bbp-qw { position:relative; margin:12px 12px 10px; }
+#bb-pick .bbp-sbar .bbp-qw .bbp-q { display:block; width:100%; box-sizing:border-box; margin:0; height:40px; padding:0 40px 0 14px; border:0; border-radius:6px 6px 0 0; background:var(--bl-raise); box-shadow:inset 0 -2px 0 var(--bl-accent); font-size:14px; }
+#bb-pick .bbp-qi, #bb-pick .bbp-qx { position:absolute; right:6px; top:6px; width:28px; height:28px; display:grid; place-items:center; color:var(--bl-fg2); }
+#bb-pick .bbp-qi { pointer-events:none; }
+#bb-pick .bbp-qi[hidden], #bb-pick .bbp-qx[hidden] { display:none; }
+#bb-pick .bbp-qx { border:0; background:none; border-radius:6px; cursor:pointer; padding:0; }
+#bb-pick .bbp-qx:hover { background:var(--bl-hover); color:var(--bl-fg); }
+#bb-pick .bbp-qi svg, #bb-pick .bbp-qx svg { width:18px; height:18px; }
+#bb-pick .bbp-sec { font:600 14px var(--bl-ui); color:var(--bl-fg); padding:8px 4px 6px; }
+#bb-pick .bbp-foot { padding:6px 8px; gap:2px; }
+#bb-pick .bbp-foot button { width:38px; height:38px; color:var(--bl-fg2); }
+#bb-pick .bbp-foot button svg { width:20px; height:20px; }
+#bb-pick .bbp-foot button:hover { color:var(--bl-fg); }
+#bb-pick .bbp-foot button.on { background:var(--bl-raise); color:var(--bl-accent); }
+#bb-pick.bbp-react .bbp-sbar { border-bottom:0; }
+#bb-pick.bbp-react .bbp-emo { grid-template-columns:repeat(6, minmax(0,1fr)); gap:4px; padding:0 12px 12px; }
+#bb-pick.bbp-react .bbp-emo button { height:54px; }
+html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button { background:transparent !important; color:var(--bl-fg2) !important; border:0 !important; }
+html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button:hover { background:var(--bl-hover) !important; color:var(--bl-fg) !important; }
+html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button.on { background:var(--bl-raise) !important; color:var(--bl-accent) !important; }
+html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-qx { background:transparent !important; border:0 !important; }
