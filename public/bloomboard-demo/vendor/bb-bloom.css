@@ -2182,6 +2182,10 @@ html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-menu { background:var(--
 html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-item { color:var(--bl-fg) !important; font:500 13.5px var(--bl-ui) !important; padding:8px 10px !important; }
 html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-item:hover, html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-item.active { background:var(--bl-hover) !important; }
 html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-handle { color:var(--bl-fg3) !important; font:400 12px var(--bl-ui) !important; }
+/* @ people list everywhere (comments, chats, descriptions, Type your tasks): the picked row is clearly lit
+   in every theme, so Up/Down/Enter can be used without the mouse (2026-12-01). Hover moves the pick too. */
+html body.bloom:not(#_1):not(#_2):not(#_3) .mention-item.active, html body.bloom:not(#_1):not(#_2):not(#_3) .chat-mention-item.active, html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-item.active { background:color-mix(in srgb, var(--bl-accent) 22%, transparent) !important; }
+html body.bloom:not(#_1):not(#_2):not(#_3) .mention-item:not(.active):hover, html body.bloom:not(#_1):not(#_2):not(#_3) .chat-mention-item:not(.active):hover, html body.bloom:not(#_1):not(#_2):not(#_3) .t2t-mention-item:not(.active):hover { background:transparent !important; }
 html body.bloom:not(#_1):not(#_2):not(#_3).light-mode .t2t-mention-menu { box-shadow:0 12px 28px rgba(15,23,42,.14) !important; }
 /* Screen buttons: the app-wide button style adds 12px side padding and a 36px minimum height, which
    pushed the third button out of the screen. Equal shares of the screen, never wider than 32px. */
@@ -4015,6 +4019,17 @@ html body:not(#_1):not(#_2):not(#_3):not(#_4) .chat-att-media[data-n="1"] :is(im
 .chat-att-media[data-n="3"] > img:first-child { grid-column:1 / -1; aspect-ratio:2 / 1 !important; }
 html body:not(#_1):not(#_2):not(#_3):not(#_4) .chat-att-media .chat-msg-file { grid-column:1 / -1; margin:0 !important; }
 .chat-att-text { padding:7px 9px 4px; overflow-wrap:anywhere; }
+/* A file card never sticks out of its bubble (2026-12-01): the Download button was cut off when the
+   bubble was narrower than the card. Grid columns may shrink, the card fits the bubble, the long name
+   ends in "…" and the icon and Download button always keep their full size. Every chat: main, side
+   chat, Office window, Team live. */
+.chat-att-media, .sc-att-media, .sp-att-media { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); min-width:0; }
+.chat-att-media[data-n="0"], .chat-att-media[data-n="1"], .sc-att-media[data-n="0"], .sc-att-media[data-n="1"], .sp-att-media[data-n="0"], .sp-att-media[data-n="1"] { grid-template-columns:minmax(0, 1fr); }
+html body:not(#_1):not(#_2):not(#_3):not(#_4) .chat-msg-file { box-sizing:border-box; min-width:0 !important; max-width:100% !important; }
+html body:not(#_1):not(#_2):not(#_3):not(#_4) :is(.chat-att-media, .sp-att-media) .chat-msg-file { width:300px; }   /* the full name shows when there is room */
+html body:not(#_1):not(#_2):not(#_3):not(#_4) .chat-msg-file .chat-msg-file-meta { flex:1 1 auto; min-width:0; }
+html body:not(#_1):not(#_2):not(#_3):not(#_4) .chat-msg-file .chat-msg-file-name { max-width:100% !important; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html body:not(#_1):not(#_2):not(#_3):not(#_4) :is(.chat-msg-file-icon, .chat-file-dl) { flex:none !important; }
 /* side chat and Office chat: the same block */
 html body.bloom:not(#_1):not(#_2):not(#_3) #bl-sc .sc-mt:has(> .sc-attb) { padding:4px !important; }
 .sc-attb, .sp-att-media + .sp-att-text { display:block; min-width:0; }
