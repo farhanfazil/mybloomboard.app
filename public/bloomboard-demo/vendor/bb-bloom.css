@@ -3844,6 +3844,7 @@ html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl.is-empty .tm-fl-mi
 html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl-mb { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 10px !important; border:1px solid var(--bl-line) !important; border-radius:8px !important; background:var(--bl-raise) !important; color:var(--bl-fg2) !important; font:500 12.5px var(--bl-ui) !important; cursor:pointer; }
 html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl-mb:hover { color:var(--bl-fg) !important; border-color:var(--bl-fg3) !important; }
 html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl-mb svg { width:14px; height:14px; }
+html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl-mb[hidden] { display:none; }
 /* the two big buttons, only while empty */
 html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl-tiles { display:none; grid-template-columns:1fr 1fr; gap:10px; }
 html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-fl.is-empty:not(.adding) .tm-fl-tiles { display:grid; }
