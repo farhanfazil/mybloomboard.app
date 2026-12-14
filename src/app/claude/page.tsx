@@ -35,8 +35,9 @@ const ASK = [
 
 const CAN = [
   { title: "Reads", body: "Your tasks, tasks you gave, the review queue, boards and cards, plans, meetings, who is on leave, your BloomBoard notifications, and search." },
-  { title: "Writes", body: "Creates and updates tasks and cards, adds and ticks subtasks, comments with @mentions, approves work or sends it back with notes. Teammates are told, the same as when you do it in the app." },
-  { title: "Never", body: "Deletes anything, reads your team chat or calls, or touches billing. These are blocked in our database for every connected app, not only in the connector." },
+  { title: "Writes", body: "Creates and updates tasks, boards and cards, gives each subtask its own person and due time, comments with @mentions, approves work or sends it back with notes. Teammates are told, the same as when you do it in the app." },
+  { title: "Deletes only if you allow it", body: "Off until you turn it on. Then it shows you the list and asks first, and only for your own work. Deleted tasks and cards can be brought back." },
+  { title: "Never", body: "Reads your team chat or calls, touches billing, or deletes whole boards or plans. These are blocked in our database for every connected app, not only in the connector." },
 ];
 
 const FAQ_LEFT = [
