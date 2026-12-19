@@ -41,7 +41,7 @@ const PLANS: Record<Plan, { name: string; monthly: string; yearly: string; blurb
     ],
   },
   team: {
-    name: "Team", monthly: "$12 per person a month", yearly: "$120 per person a year", blurb: "from $10 per person · 3 or more",
+    name: "Team", monthly: "$12 per person a month", yearly: "$120 per person a year", blurb: "$12 per person a month · 3 or more",
     perks: [
       "Everything in Bloom, for every member",
       "Shared boards, team chat and Team Space",
