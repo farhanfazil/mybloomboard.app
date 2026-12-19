@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, MessageCircle } from "lucide-react";
 import {
   PRICING_PLANS,
   TEAM_SEAT_TIERS,
@@ -158,7 +158,7 @@ function FeatureLine({ item }: { item: PlanFeature }) {
         <Minus className="mt-0.5 h-4 w-4 shrink-0 text-white/25" strokeWidth={2.4} />
       )}
       <span className="min-w-0">
-        <span className={item.included ? "text-white/80" : "text-white/40"}>
+        <span className={item.key ? "font-semibold text-white" : item.included ? "text-white/80" : "text-white/40"}>
           {item.included ? <FeatureText text={text} /> : text}
         </span>
         {item.badge && !item.included && <span className="text-white/40"> · on {item.badge}</span>}
@@ -356,9 +356,17 @@ export default function Pricing() {
           <h2 className="mb-4 text-3xl font-bold text-white sm:text-5xl">
             Start free. Upgrade when ready.
           </h2>
-          <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-white/60">
+          <p className="mx-auto mb-5 max-w-xl text-base leading-relaxed text-white/60">
             Free covers the core app. Bloom makes everything unlimited and adds Bloom AI. Team adds your people:
             replace Trello and Slack with one app, for less.
+          </p>
+
+          {/* Key feature on every plan (2026-12-20) */}
+          <p className="mx-auto mb-8 flex max-w-2xl items-start justify-center gap-2.5 text-left text-base font-medium text-white sm:items-center">
+            <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400 sm:mt-0" strokeWidth={2.2} aria-hidden />
+            <span>
+              <span className="text-emerald-400">New on every plan:</span> chat and call anyone on BloomBoard. Add them by email.
+            </span>
           </p>
 
           {/* Billing toggle */}

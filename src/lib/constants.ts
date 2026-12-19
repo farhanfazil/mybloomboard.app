@@ -509,6 +509,8 @@ export interface PlanFeature {
   badges?: string[];
   /** Small tag after the text, e.g. "Coming soon". */
   tag?: string;
+  /** A key feature: shown in bold white. */
+  key?: boolean;
 }
 
 export interface PlanFeatureGroup {
@@ -585,6 +587,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     ctaHref: "/#download",
     trialDays: 0,
     featureGroups: [
+      { category: "Chat & calls", items: [{ text: CONTACTS, included: true, key: true }] },
       {
         category: "Tasks & Planning",
         items: [
@@ -605,7 +608,6 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: this week", included: true },
-          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: false, badge: "Bloom" },
         ],
@@ -655,6 +657,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     highlighted: true,
     badgeLabel: "Most popular",
     featureGroups: [
+      { category: "Chat & calls", items: [{ text: CONTACTS, included: true, key: true }] },
       {
         category: "Tasks & Planning",
         items: [
@@ -675,7 +678,6 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: full history, PDF & post to chat", included: true },
-          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: true },
         ],
@@ -724,6 +726,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     trialDays: 14,
     badgeLabel: "For teams",
     featureGroups: [
+      { category: "Chat & calls", items: [{ text: CONTACTS, included: true, key: true }] },
       {
         category: "Tasks & Planning",
         items: [
@@ -744,7 +747,6 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations, with a team leave calendar", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: for every team member", included: true },
-          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: true },
         ],
