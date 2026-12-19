@@ -12,7 +12,7 @@ export const MARKUP = `
     <span class="fl" style="right:26%;top:4%;animation-delay:3s;width:40px;height:40px"><img src="/chat/emoji/face_with_tears_of_joy.png" alt=""></span>
   </div>
   <h1 class="tw-h" aria-label="Stop switching apps to talk about your work."><span id="tw" aria-hidden="true"></span><span class="tcaret" aria-hidden="true"></span></h1>
-  <p class="lead">Chat sits right next to your tasks and boards, so the talk and the work stay together.</p>
+  <p class="lead">Chat sits right next to your tasks and boards, so the talk and the work stay together. Add anyone on BloomBoard by email to chat and call, on every plan.</p>
 </div>
 
 

@@ -37,6 +37,7 @@ const PLANS: Record<Plan, { name: string; monthly: string; yearly: string; blurb
       "Gmail and Outlook inbox, Google and Outlook calendar sync",
       "Goals, KPI reports and PDF exports",
       "Import from Trello, Asana, Jira, ClickUp, Notion and Monday.com",
+      "Chat and call anyone on BloomBoard, added by email",
       "Full history and priority support",
     ],
   },

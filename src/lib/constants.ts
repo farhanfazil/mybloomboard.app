@@ -410,7 +410,7 @@ export const FAQS = [
   {
     question: "Is BloomBoard free to start?",
     answer:
-      "Yes. The Free plan has no time limit, and you don't need a card or an account to use it. It includes unlimited tasks, Type to Task, reminders and meeting alerts, up to 5 boards, 20 notes and 50 bookmarks, and a small monthly allowance of Bloom AI: for example 10 AI Coworker messages, 5 emails and 5 meeting-note summaries a month.",
+      "Yes. The Free plan has no time limit, and you don't need a card or an account to use it. It includes unlimited tasks, Type to Task, reminders and meeting alerts, up to 5 boards, 20 notes and 50 bookmarks, chat and calls with anyone on BloomBoard you add by email (this part needs a free account), and a small monthly allowance of Bloom AI: for example 10 AI Coworker messages, 5 emails and 5 meeting-note summaries a month.",
   },
   {
     question: "Does BloomBoard work offline?",
@@ -560,6 +560,7 @@ const EMAIL_BADGES = ["Grammar fix", "Rewrite emails", "Professional", "Formal",
 const STUCK_BADGES = ["AI Support", "AI Planning", "Smart Plan"];
 const CALENDAR_SYNC = "Calendar sync with Google Calendar & Outlook Calendar";
 const IMPORT_TOOLS = "Unlimited imports from Trello, Asana, Jira, ClickUp, Notion and Monday.com";
+const CONTACTS = "Chat and call anyone on BloomBoard: add them by email";
 const EMAIL_INBOX = "Email inbox for Gmail and Outlook: reply with AI, turn emails into tasks";
 
 /** Team-only rows, shown as dashes on Free and Bloom. */
@@ -604,6 +605,7 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: this week", included: true },
+          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: false, badge: "Bloom" },
         ],
@@ -673,6 +675,7 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: full history, PDF & post to chat", included: true },
+          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: true },
         ],
@@ -741,6 +744,7 @@ export const PRICING_PLANS: PricingPlan[] = [
           { text: "Vacations, with a team leave calendar", included: true },
           { text: "Streaks, daily milestones & hydration", included: true },
           { text: "Overview: for every team member", included: true },
+          { text: CONTACTS, included: true },
           { text: EMAIL_INBOX, included: true },
           { text: CALENDAR_SYNC, included: true },
         ],
