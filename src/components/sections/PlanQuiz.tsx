@@ -36,12 +36,12 @@ const HOME_STEPS: QuizStep[] = [
 const HOME_RESULTS: Partial<Record<PlanKey, PlanResult>> = {
   free: {
     name: "Free",
-    desc: "Unlimited tasks, up to 5 boards, 20 notes and 50 bookmarks, plus Type to Task, a few AI actions each month, and chat and calls with anyone on BloomBoard you add by email (free account). No time limit, no card needed.",
+    desc: "Unlimited tasks, up to 5 boards, 20 notes and 50 bookmarks, plus Type to Task, a few AI actions each month, and chat and calls with up to 3 people on BloomBoard (free account). No time limit, no card needed.",
     href: "/#download",
   },
   bloom: {
     name: "Bloom",
-    desc: "Everything unlimited for one person, including AI: boards, notes, Plan My Day, KPI reports, your full history, and chat and calls with anyone on BloomBoard you add by email. $8 a month, or $6 a month billed yearly. Try it free for 7 days.",
+    desc: "Everything unlimited for one person, including AI: boards, notes, Plan My Day, KPI reports, your full history, and unlimited chat and calls with anyone on BloomBoard. $8 a month, or $6 a month billed yearly. Try it free for 7 days.",
     href: "/start?plan=bloom",
   },
   team: {

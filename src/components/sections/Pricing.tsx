@@ -365,7 +365,7 @@ export default function Pricing() {
           <p className="mx-auto mb-8 flex max-w-2xl items-start justify-center gap-2.5 text-left text-base font-medium text-white sm:items-center">
             <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400 sm:mt-0" strokeWidth={2.2} aria-hidden />
             <span>
-              <span className="text-emerald-400">New on every plan:</span> chat and call anyone on BloomBoard. Add them by email.
+              <span className="text-emerald-400">New on every plan:</span> chat and call anyone on BloomBoard.
             </span>
           </p>
 
