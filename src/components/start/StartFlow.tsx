@@ -224,12 +224,18 @@ export default function StartFlow() {
   /* The account exists once the code is confirmed, so "Back" stops at "About you". */
   const back = () => go(steps[Math.max(index - 1, 1)]);
 
-  function addTask() {
-    const t = draft.trim();
-    if (!t || tasks.length >= 10) return;
-    setTasks([...tasks, { title: t.slice(0, 200), priority: tasks.length === 0 ? "high" : "medium" }]);
+  /* A list typed or pasted into the box becomes one task per line, bullet or sentence
+     (a pasted list loses its line breaks in a one-line box, so sentences count too).
+     120 characters each: the app keeps the same length. */
+  function addTasks(text: string) {
+    const parts = text.split(/\r?\n|\u2022|(?<=\w\w[.!?;])\s+(?=[A-Z0-9])/)
+      .map((x) => x.replace(/^\s*(?:[-*]|\d+[.)])\s+/, "").trim().slice(0, 120)).filter(Boolean);
+    if (!parts.length) return;
+    const room = Math.max(0, 10 - tasks.length);
+    setTasks([...tasks, ...parts.slice(0, room).map((title, i) => ({ title, priority: (tasks.length + i === 0 ? "high" : "medium") as Priority }))]);
     setDraft("");
   }
+  function addTask() { addTasks(draft); }
   function addInvite() {
     const e = inviteDraft.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) || invites.includes(e) || e === email.trim().toLowerCase()) return;
@@ -500,7 +506,8 @@ export default function StartFlow() {
                   </div>
                   <form className="flex gap-2.5" onSubmit={(e) => { e.preventDefault(); addTask(); }}>
                     <label htmlFor="ob-task" className="sr-only">New task</label>
-                    <input id="ob-task" autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="For example: Send the invoice to Acme"
+                    <input id="ob-task" autoFocus value={draft} onChange={(e) => setDraft(e.target.value)}
+                      onPaste={(e) => { const t = e.clipboardData.getData("text"); if (/\n/.test(t.trim())) { e.preventDefault(); addTasks(draft + t); } }} placeholder="For example: Send the invoice to Acme"
                       className="h-[50px] flex-1 rounded-xl border border-white/[0.14] bg-[#0d0d0f] px-4 text-base outline-none focus:border-2 focus:border-[#4d9fff]" />
                     <button type="submit" className="h-[50px] rounded-xl bg-[#f5f5f7] px-5 text-[15px] font-bold text-black disabled:opacity-40" disabled={!draft.trim() || tasks.length >= 10}>Add</button>
                   </form>
@@ -521,7 +528,7 @@ export default function StartFlow() {
                         <button type="button" aria-label={`Remove ${t.title}`} onClick={() => setTasks(tasks.filter((_, j) => j !== i))} className="text-[#a1a1aa] hover:text-white">✕</button>
                       </div>
                     ))}
-                    {!tasks.length && <p className="text-sm text-[#a1a1aa]">Type a task and press Enter. Add up to 10, or skip this for now.</p>}
+                    {!tasks.length && <p className="text-sm text-[#a1a1aa]">Type a task and press Enter, or paste a list. Add up to 10, or skip this for now.</p>}
                   </div>
                 </div>
                 <div className="relative flex flex-col gap-3">
