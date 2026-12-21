@@ -5081,3 +5081,30 @@ html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button { background:tran
 html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button:hover { background:var(--bl-hover) !important; color:var(--bl-fg) !important; }
 html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-foot button.on { background:var(--bl-raise) !important; color:var(--bl-accent) !important; }
 html body:not(#_1):not(#_2):not(#_3) #bb-pick .bbp-qx { background:transparent !important; border:0 !important; }
+
+/* ── Away notice (2026-12-22): someone picked or tagged is on leave. Leave purple, like Office's "On leave". ── */
+body { --bb-away:#c9a0ff; --bb-away-bg:rgba(167,139,250,.12); }
+body.light-mode { --bb-away:#6b3fb0; --bb-away-bg:#f3edfb; }
+.bb-away-ic { width:12px; height:12px; flex:none; }
+.bb-away-sub { display:flex; align-items:center; gap:4px; font-size:11.5px; font-weight:500; color:var(--bb-away); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bb-away-note { display:flex; gap:8px; align-items:flex-start; margin-top:8px; padding:8px 10px; border-left:3px solid var(--bb-away); border-radius:6px; background:var(--bb-away-bg); color:var(--bl-fg, inherit); font-size:12.5px; line-height:1.45; text-align:left; }
+.bb-away-note + .bb-away-note { margin-top:6px; }
+.bb-away-note > svg { width:15px; height:15px; flex:none; margin-top:1px; color:var(--bb-away); }
+.bb-away-note b { font-weight:600; }
+.bb-away-acts { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:4px; }
+html body:not(#_1):not(#_2):not(#_3):not(#_4):not(#_5) .bb-away-act { background:none !important; border:0 !important; padding:0 !important; margin:0; color:var(--bl-accent, #5b93ff) !important; font:600 12.5px var(--bl-ui, inherit) !important; cursor:pointer; white-space:nowrap; }
+.bb-away-act:hover { text-decoration:underline; }
+.bb-away-line { display:flex; align-items:center; gap:5px; margin-top:4px; font-size:11.5px; font-weight:500; color:var(--bb-away); }
+html body.bloom:not(#_1):not(#_2):not(#_3) #task-modal .tm-asg-row:has(.bb-away-sub) { height:auto; min-height:34px; padding-top:5px !important; padding-bottom:5px !important; }
+html body:not(#_1):not(#_2):not(#_3) #task-modal .tm-asg-nm:has(.bb-away-sub) { white-space:normal; }
+/* the bar above a message box (main chat, side chat, Office, Team live) */
+#bb-away-bar { position:fixed; z-index:99990; margin:0; box-shadow:0 6px 18px rgba(0,0,0,.25); background:var(--bl-win, #141519); }
+#bb-away-bar .bb-away-note { margin:0; }
+#bb-away-bar[hidden] { display:none; }
+html body.bloom:not(#_1):not(#_2):not(#_3) #card-detail-overlay .cw-away { flex-basis:100%; margin-top:-4px; }
+html body.bloom:not(#_1):not(#_2):not(#_3) #card-detail-overlay .cw-away .bb-away-note { margin-top:0; }
+html body.bloom:not(#_1):not(#_2):not(#_3) #cw-pop .cw-prow:has(.bb-away-sub) { height:auto; min-height:32px; padding-top:5px; padding-bottom:5px; }
+html body.bloom:not(#_1):not(#_2):not(#_3) #cw-pop .cw-tx1:has(.bb-away-sub) { white-space:normal; }
+html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4) #task-modal .tm-rows #tm-assignee-section:has(.bb-away-note) { align-items:start; }
+html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4) #task-modal .tm-rows #tm-assignee-section:has(.bb-away-note) > .tm-rk { padding-top:12px; }
+html body.bloom:not(#_1):not(#_2):not(#_3):not(#_4) #task-modal #tm-away .bb-away-note { margin:2px 0 6px; }
